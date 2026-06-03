@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orataro High-End ERP Login</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Dynamic Animated Background -->
+    <div class="bg-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="login-wrapper">
+        <div class="login-container glass-panel">
+
+            <div class="brand">
+                <div class="logo-box">
+                    <i data-lucide="graduation-cap" class="brand-icon"></i>
+                </div>
+                <h1>Orataro ERP</h1>
+                <p>Welcome back! Please enter your details.</p>
+            </div>
+
+            <form id="erpLoginForm" onsubmit="handleLogin(event)">
+
+                <div class="input-group">
+                    <label for="erp-id">ERP ID / Username</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="user"></i>
+                        <input type="text" id="erp-id" placeholder="Enter your ERP ID" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="erp-password">Password</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="lock"></i>
+                        <input type="password" id="erp-password" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <label class="remember-me">
+                        <input type="checkbox">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-full shadow-glow">
+                    Sign In
+                    <i data-lucide="arrow-right"></i>
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p>Note: Only authorised members are permitted to log into this portal. Any unauthorised access will be
+                    a breach of our data security.</p>
+            </div>
+
+        </div>
+
+        <!-- Showcase Panel for Desktop -->
+        <div class="showcase-panel">
+            <div class="showcase-content">
+                <h2>The Next Generation<br>School Management.</h2>
+                <p>Access your timetable, manage fees, explore results, and stay connected with your institution.</p>
+                <div class="glass-badge">
+                    <i data-lucide="shield-check"></i>
+                    <span>Secure Portal Access</span>
+                </div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1500&auto=format&fit=crop"
+                alt="Students" class="showcase-img">
+            <div class="img-overlay"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+    <script src="demo.js"></script>
+</body>
+
+</html>

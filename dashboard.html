@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orataro Dashboard | Student Portal</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Specific Dashboard overrides to prevent background blobs interfering */
+        body {
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .bg-animation {
+            position: fixed;
+            opacity: 0.15;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="erp-layout">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-brand">
+                <div class="logo-box-mini">
+                    <i data-lucide="graduation-cap"></i>
+                </div>
+                <h2>Orataro</h2>
+            </div>
+
+            <nav class="sidebar-nav">
+                <p class="nav-label">Main Menu</p>
+                <ul>
+                    <li class="active"><a href="#" data-target="dashboard-main"><i data-lucide="layout-dashboard"></i>
+                            Dashboard</a></li>
+                    <li><a href="#" data-target="attendance-view"><i data-lucide="user-check"></i> Attendance</a></li>
+                    <li><a href="#" data-target="homework-view"><i data-lucide="file-text"></i> Homework</a></li>
+                    <li><a href="#" data-target="timetable-view"><i data-lucide="calendar"></i> Timetable</a></li>
+                    <li><a href="#" data-target="fees-view"><i data-lucide="credit-card"></i> Fee Invoices</a></li>
+                    <li><a href="#" data-target="results-view"><i data-lucide="bar-chart-2"></i> Results & Reports</a>
+                    </li>
+                </ul>
+
+                <p class="nav-label mt-4">Communication</p>
+                <ul>
+                    <li><a href="#" data-target="circulars-view"><i data-lucide="bell"></i> Circulars</a></li>
+                    <li><a href="#" data-target="messages-view"><i data-lucide="message-square"></i> Messages <span
+                                class="badge">3</span></a></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="logout-btn" onclick="handleLogout()"><i data-lucide="log-out"></i> Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-workspace">
+
+            <!-- Top Header -->
+            <header class="top-header glass-panel">
+                <div class="header-left">
+                    <h2 class="page-title">Welcome back, <span id="user-display-name">Student</span>! 👋</h2>
+                    <p class="date-display">Today is <span id="current-date">October 15, 2026</span></p>
+                </div>
+
+                <div class="header-right">
+                    <div class="search-box">
+                        <i data-lucide="search"></i>
+                        <input type="text" placeholder="Search invoices, circulars...">
+                    </div>
+                    <button class="icon-btn"><i data-lucide="bell"></i><span class="notification-dot"></span></button>
+
+                    <div class="profile-dropdown">
+                        <img src="https://ui-avatars.com/api/?name=User&background=3b82f6&color=fff" alt="Profile"
+                            id="user-avatar-img" class="avatar-img">
+                        <div class="profile-info">
+                            <h4 id="user-full-name">Loading...</h4>
+                            <p id="user-class-name">Loading...</p>
+                        </div>
+                        <i data-lucide="chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+
+                <!-- Main Dashboard View -->
+                <div id="dashboard-main" class="dashboard-view active-view" style="display: block;">
+
+                    <!-- Metrics Row -->
+                    <div class="metrics-grid">
+                        <div class="metric-card glass-panel">
+                            <div class="metric-icon mint-bg"><i data-lucide="user-check"></i></div>
+                            <div class="metric-info">
+                                <p>Current Attendance</p>
+                                <h3 id="val-attendance">--%</h3>
+                                <span class="trend positive"><i data-lucide="trending-up"></i> Last 30 Days</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card glass-panel">
+                            <div class="metric-icon rose-bg"><i data-lucide="credit-card"></i></div>
+                            <div class="metric-info">
+                                <p>Pending Fees</p>
+                                <h3 id="val-fees">₹ --</h3>
+                                <span class="trend negative"><i data-lucide="alert-circle"></i> Check Invoice</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card glass-panel">
+                            <div class="metric-icon indigo-bg"><i data-lucide="file-text"></i></div>
+                            <div class="metric-info">
+                                <p>Pending Homework</p>
+                                <h3 id="val-homework">--</h3>
+                                <span class="trend neutral">Tasks require attention</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Layout Grid -->
+                    <div class="content-grid mt-4">
+
+                        <!-- Timetable Widget -->
+                        <div class="widget glass-panel col-span-2">
+                            <div class="widget-header">
+                                <h3>Today's Timetable</h3>
+                                <button class="btn-text">View Full</button>
+                            </div>
+                            <div class="timeline">
+                                <div class="timeline-item active">
+                                    <span class="time">08:00 AM</span>
+                                    <div class="timeline-content">
+                                        <h4>Mathematics</h4>
+                                        <p>Mr. Anderson • Room 302</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <span class="time">09:00 AM</span>
+                                    <div class="timeline-content">
+                                        <h4>Advanced Physics</h4>
+                                        <p>Dr. Smith • Lab 2</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <span class="time">10:00 AM</span>
+                                    <div class="timeline-content gap">
+                                        <h4>Morning Break</h4>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <span class="time">10:30 AM</span>
+                                    <div class="timeline-content">
+                                        <h4>Computer Science</h4>
+                                        <p>Ms. Davis • Tech Lab</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Circulars Widget -->
+                        <div class="widget glass-panel">
+                            <div class="widget-header">
+                                <h3>Recent Circulars</h3>
+                                <button class="icon-btn-small"><i data-lucide="more-vertical"></i></button>
+                            </div>
+                            <ul class="circular-list">
+                                <li>
+                                    <div class="circular-icon primary-light"><i data-lucide="calendar-days"></i></div>
+                                    <div class="circular-details">
+                                        <h4>Annual Sports Meet</h4>
+                                        <p>Oct 25, 2026</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="circular-icon danger-light"><i data-lucide="alert-triangle"></i></div>
+                                    <div class="circular-details">
+                                        <h4>Holiday - Diwali Break</h4>
+                                        <p>Starting Nov 1, 2026</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="circular-icon success-light"><i data-lucide="award"></i></div>
+                                    <div class="circular-details">
+                                        <h4>Science Fair Winners</h4>
+                                        <p>Check the results!</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- End Main Dashboard View -->
+
+                    <!-- Placeholder Views for other Tabs -->
+                    <div id="attendance-view" class="dashboard-view" style="display: none;">
+                        <div class="widget glass-panel">
+                            <h3>Attendance Records</h3>
+                            <p class="mt-4" style="color: var(--text-muted)">Your detailed attendance history will
+                                appear here.</p>
+                        </div>
+                    </div>
+
+                    <div id="homework-view" class="dashboard-view" style="display: none;">
+                        <div class="widget glass-panel">
+                            <h3>Pending Homework Tasks</h3>
+                            <p class="mt-4" style="color: var(--text-muted)">1. Math Worksheet #4<br>2. Science Project
+                                Draft<br>3. English Essay</p>
+                        </div>
+                    </div>
+
+                    <div id="timetable-view" class="dashboard-view" style="display: none;">
+                        <div class="widget glass-panel">
+                            <h3>Full Weekly Timetable</h3>
+                            <p class="mt-4" style="color: var(--text-muted)">Your full schedule will appear here.</p>
+                        </div>
+                    </div>
+
+                    <div id="fees-view" class="dashboard-view" style="display: none;">
+                        <div class="widget glass-panel">
+                            <h3>Fee Invoices & Payments</h3>
+                            <p class="mt-4" style="color: var(--text-muted)">No past due invoices found. 1 upcoming
+                                invoice.</p>
+                        </div>
+                    </div>
+
+                    <div id="results-view" class="dashboard-view" style="display: none;">
+                        <div class="widget glass-panel">
+                            <h3>Results & Reports</h3>
+                            <p class="mt-4" style="color: var(--text-muted)">Term 1 results have not been published yet.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="circulars-view" class="dashboard-view" style="display: none;">
+                        <div class="widget glass-panel">
+                            <h3>All Circulars</h3>
+                            <p class="mt-4" style="color: var(--text-muted)">Displaying all school communications...</p>
+                        </div>
+                    </div>
+
+                    <div id="messages-view" class="dashboard-view" style="display: none;">
+                        <div class="widget glass-panel">
+                            <h3>Direct Messages</h3>
+                            <p class="mt-4" style="color: var(--text-muted)">You have 3 unread messages.</p>
+                        </div>
+                    </div>
+
+                </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+    <script>
+        // Set dynamic date
+        const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('en-US', dateOptions);
+
+        // Fetch User and Dashboard Data
+        document.addEventListener('DOMContentLoaded', async () => {
+            const userStr = localStorage.getItem('erp_user');
+            if (!userStr) {
+                window.location.href = 'index.html'; // Redirect to login if not authenticated
+                return;
+            }
+
+            const user = JSON.parse(userStr);
+
+            // Populate User Profiles
+            document.getElementById('user-display-name').textContent = user.name.split(' ')[0];
+            document.getElementById('user-full-name').textContent = user.name;
+            document.getElementById('user-class-name').textContent = user.class_name;
+            document.getElementById('user-avatar-img').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name)}&background=3b82f6&color=fff`;
+
+            try {
+                // Fetch dynamic metrics from backend API
+                const response = await fetch(`http://localhost:8082/api/dashboard/${user.id}`);
+                const data = await response.json();
+
+                if (data.success) {
+                    document.getElementById('val-attendance').textContent = data.metrics.attendance + '%';
+                    document.getElementById('val-fees').textContent = '₹ ' + data.metrics.pending_fees.toLocaleString();
+                    document.getElementById('val-homework').textContent = data.metrics.homework + ' Tasks';
+                }
+            } catch (err) {
+                console.error("Failed to load metrics", err);
+            }
+        });
+    </script>
+    <script src="demo.js"></script>
+</body>
+
+</html>
